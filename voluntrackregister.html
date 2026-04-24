@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Voluntrack Registration</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1)
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+
+    button {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    button:hover {
+      background: #45a049;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    th, td {
+      
+      padding: 8px;
+      text-align: center;
+      border: 1px solid #ddd;
+    }
+    th{
+      background: #f2f2f2;
+      border-radius: 0%;
+      height:auto;
+    }
+
+  
+
+    .delete-btn {
+      
+      color: white;
+      padding: 5px 8px;
+      
+      cursor: pointer;
+      background: #e74c3c;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>Voluntrack Registration</h1>
+
+<div class="container">
+  <h3>Add Volunteer</h3>
+
+  <input type="text" id="name" placeholder="Volunteer Name">
+  <input type="text" id="phone" placeholder="Phone Number">
+  <input type="text" id="location" placeholder="Location">
+
+  <!-- Type of Volunteering -->
+  <select id="type">
+    <option value="">Type Of Volunteering</option>
+    
+    <option value="Education Support">Education Support</option>
+    <option value="Environmental Activity">Environmental Activity</option>
+    <option value="Event Management">Event Management</option>
+    <option value="Health and Awareness Program">Health and Awareness Program</option>
+  </select>
+
+  <button onclick="addVolunteer()">Add Volunteer</button>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Phone</th>
+        <th>Location</th>
+        <th>Type of Volunteering</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody id="volunteerList"></tbody>
+  </table>
+</div>
+
+<script>
+  let volunteers = JSON.parse(localStorage.getItem("volunteers")) || [];
+
+  function displayVolunteers() {
+    const list = document.getElementById("volunteerList");
+    list.innerHTML = "";
+
+    volunteers.forEach((v, index) => {
+      list.innerHTML += `
+        <tr>
+          <td>${v.name}</td>
+          <td>${v.phone}</td>
+          <td>${v.location}</td>
+          <td>${v.type}</td>
+          <td>
+            <button class="delete-btn" onclick="deleteVolunteer(${index})">
+              Delete
+            </button>
+          </td>
+        </tr>
+      `;
+    });
+
+    localStorage.setItem("volunteers", JSON.stringify(volunteers));
+  }
+
+  function addVolunteer() {
+    const name = document.getElementById("name").value;
+    const phone = document.getElementById("phone").value;
+    const location = document.getElementById("location").value;
+    const type = document.getElementById("type").value;
+
+    if (name === "" || phone === "" || type === "") {
+      alert("Please fill all required fields");
+      return;
+    }
+
+    volunteers.push({ name, phone, location, type });
+    displayVolunteers();
+
+    document.getElementById("name").value = "";
+    document.getElementById("phone").value = "";
+    document.getElementById("location").value = "";
+    document.getElementById("type").value = "";
+  }
+
+  function deleteVolunteer(index) {
+    volunteers.splice(index, 1);
+    displayVolunteers();
+  }
+
+  displayVolunteers();
+</script>
+
+</body>
+</html>

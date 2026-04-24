@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+.gallery {
+  display:grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 in one row */
+  gap: 20px;
+  padding: 20px;
+}
+
+.card {
+    background-color:#111;
+    border-radius:12px;
+    padding:20px;
+    transition:transform 0.3s ease,box-shadow 0.3s ease;
+  text-align: center;
+}
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 10px 25px rgba(255,255,255,0.15);
+}
+
+.card img {
+  width: 100px;
+  border-radius: 10px;
+}
+
+.card p {
+  font-size: 14px;
+  line-height: 1.4;
+}
+.mv-section {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 40px;
+}
+
+.vision, .mission {
+  width: 45%;
+  color: antiquewhite;
+}
+
+.vision {
+  text-align: left;
+}
+
+.mission {
+  text-align: left;
+}
+@media (max-width: 992px) {
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .card img {
+    width: 100px;
+    height: 100px;
+  }
+}
+.certificate-section {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 40px;
+}
+
+.certificate-img {
+  width: 300px;
+  border-radius: 10px;
+}
+
+.certificate-text {
+  width: 60%;
+  font-size: 15px;
+  line-height: 1.6;
+}
+</style>
+
+    <title>VOLUNTRACK</title>
+   
+</head> 
+
+<body style="background-color:#121212;
+color: antiquewhite;">
+    <center>
+     <h1>VOLUNTRACK APP🌱</h1>
+     <h5>E-certificate from voluntrack organizer</h5>
+     <p>Voluntrack is a simple and user‑friendly platform that connects volunteers with organizations, communities, and events that need help. This app makes it easy for people to contribute their time and skills for social causes.
+
+    </p>
+
+</center>
+<center>
+    <img src="img/enterPM.jpeg" width="600px" style="border-radius:10px;">
+    </center>
+    <center>
+<h2>How its works</h2>
+
+<p>How It Works
+Voluntrack works as a simple platform that connects volunteers with organizations that need support. Users first register by creating a profile with basic details and interests. Organizers then post volunteering opportunities with clear information about location, time, and required skills. Volunteers can browse available events and apply based on their preferences. Once selected, volunteers receive confirmation and participate in the activity. Organizers can manage registrations and track participation easily. After completing the event, volunteers can view their contribution and volunteering hours. This process makes volunteering easy, transparent, and impactful for everyone involved.</p>
+
+<br>
+</center>
+<center>
+<h2>Types of Volunteering</h2>
+</center>
+<div class="gallery">
+
+  <div class="card">
+    <h5>Education Support</h5>
+    <img src="img/educationsupportPM.jpeg" alt="education">
+    <p>
+Education support volunteering focuses on helping students through teaching, mentoring, and academic guidance. Volunteers assist in subjects, improve learning skills, and support underprivileged children. This initiative promotes equal education opportunities and helps students build confidence, knowledge, and a better future through continuous learning.</p>
+  </div>
+
+  <div class="card">
+    <h5>Health and Awareness programs</h5>
+    <img src="img/awarenessPM.jpeg">
+    <p>
+Health and awareness programs focus on educating communities about hygiene, nutrition, mental health, and disease prevention. Volunteers help conduct camps, spread awareness, and guide people toward healthier lifestyles. These programs improve public health, reduce risks, and promote well-being through knowledge and support.</p>
+  </div>
+
+  <div class="card">
+    <h5>Environmental Activities</h5>
+    <img src="img/environmentalactivitiesPM.jpeg">
+    <p>
+Environmental activities focus on protecting nature and promoting sustainability. Volunteers participate in tree planting, waste management, cleanliness drives, and awareness campaigns. These activities help reduce pollution, conserve natural resources, and encourage communities to adopt eco-friendly habits for a cleaner and greener future.</p>
+  </div>
+
+  <div class="card">
+    <h5>Event Management</h5>
+    <img src="img/eventmanagementPM.jpeg">
+    <p>
+Event management volunteering involves planning, organizing, and supporting social and community events. Volunteers help with coordination, registrations, crowd management, and logistics. These activities ensure events run smoothly while developing teamwork, communication, and leadership skills through real-world experience.</p>
+  </div>
+<br>
+
+    <h2>Contact Us To Join</h2>
+    
+      <p>📧voluntrack@gmail.com | 8056039784</p>
+  
+</div>
+ 
+
+
+
+
+
+<br>
+</div>
+<div class="mv-section">
+
+  <div class="vision">
+    <h2>Our Vision</h2>
+    <p>
+      To inspire individuals and communities to actively participate
+      in social development through meaningful volunteering.
+    </p>
+  </div>
+
+  <div class="mission">
+    <h2>Our Mission</h2>
+    <p>
+      To create a strong volunteering network that empowers people
+      to make a positive difference in society.
+    </p>
+  </div>
+
+</div>
+<div class="certificate-section">
+
+  <img src="img/certificateimage.jpeg" class="certificate-img">
+
+  <div class="certificate-text">
+    <h2>Volunteer Certificate</h2>
+    <p>
+      Voluntrack provides an e-certificate to volunteers after successful
+      completion of events. This certificate recognizes their contribution,
+      volunteering hours, and social responsibility. It can be used for
+      academic records, resumes, and career development.
+    </p>
+  </div>
+<p>
+    <a href="voluntrackregister.html">Registeration Link</a>
+</p>
+</div>
+
+    </body>
+</html>
